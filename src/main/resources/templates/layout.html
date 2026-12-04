@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"><title th:text="${title} + ' - WarehouseApp'">WarehouseApp</title>
+  <style>
+    body{font-family:Arial;margin:0;background:#f6f5f2} nav{background:#7a4b12;padding:10px 20px} nav a{color:#fff;margin-right:16px;text-decoration:none}
+    main{margin:20px;background:#fff;padding:20px;border:1px solid #ddd} table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:5px} th{background:#f3e9dc}
+    .kpi{display:inline-block;width:180px;padding:12px;margin-right:12px;background:#fbf5ec;border:1px solid #e5d3b8}
+  </style>
+</head>
+<body>
+<nav th:fragment="nav">
+  <b style="color:#fff">WarehouseApp</b> &nbsp;
+  <a th:href="@{/}">Dashboard</a><a th:href="@{/stock}">Stock</a><a th:href="@{/reorder}">Reorder</a>
+  <a th:href="@{/dispatch}">Dispatch</a><a th:href="@{/receiving}">Receiving</a><a th:href="@{/audit}">Audit log</a>
+</nav>
+</body>
+</html>

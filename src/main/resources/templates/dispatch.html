@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Dispatch')"></head>
+<body>
+<nav th:replace="layout :: nav"></nav>
+<main>
+  <h2>Paid orders waiting to ship</h2>
+  <table>
+    <tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th></th></tr>
+    <tr th:each="r : ${rows}">
+      <td th:text="${r.OrderNo}"></td><td th:text="${r.CustomerCode}"></td><td th:text="${r.OrderDate}"></td>
+      <td th:text="${r.ItemCount}"></td><td th:text="${r.TotalAmount}"></td>
+      <td><form method="post" th:action="@{/dispatch/ship}"><input type="hidden" name="orderId" th:value="${r.OrderId}"><button>Mark shipped</button></form></td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>

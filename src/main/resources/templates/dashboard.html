@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Dashboard')"></head>
+<body>
+<nav th:replace="layout :: nav"></nav>
+<main>
+  <h2>Warehouse</h2>
+  <div class="kpi">Active products<br><b th:text="${counts.products}">0</b></div>
+  <div class="kpi">Low stock<br><b th:text="${counts.lowStock}">0</b></div>
+  <div class="kpi">Orders to ship<br><b th:text="${counts.toShip}">0</b></div>
+</main>
+</body>
+</html>

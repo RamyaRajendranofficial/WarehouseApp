@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Audit log')"></head>
+<body>
+<nav th:replace="layout :: nav"></nav>
+<main>
+  <h2>Audit log (all apps)</h2>
+  <table>
+    <tr><th>When</th><th>App</th><th>Event</th><th>Entity</th><th>Key</th><th>Details</th></tr>
+    <tr th:each="r : ${rows}"><td th:text="${r.CreatedAt}"></td><td th:text="${r.SourceApp}"></td><td th:text="${r.EventType}"></td>
+      <td th:text="${r.EntityName}"></td><td th:text="${r.EntityKey}"></td><td th:text="${r.Payload}"></td></tr>
+  </table>
+</main>
+</body>
+</html>

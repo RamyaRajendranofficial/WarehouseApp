@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Stock')"></head>
+<body>
+<nav th:replace="layout :: nav"></nav>
+<main>
+  <h2>Stock</h2>
+  <table>
+    <tr><th>SKU</th><th>Product</th><th>Category</th><th>On hand</th><th>Reorder level</th><th>Updated</th><th>Restock</th><th>Set level</th></tr>
+    <tr th:each="r : ${rows}">
+      <td th:text="${r.Sku}"></td><td th:text="${r.ProductName}"></td><td th:text="${r.CategoryName}"></td>
+      <td th:text="${r.QtyOnHand}"></td><td th:text="${r.ReorderLevel}"></td><td th:text="${r.LastUpdated}"></td>
+      <td><form method="post" th:action="@{/stock/restock}"><input type="hidden" name="productId" th:value="${r.ProductId}">
+          <input name="qty" size="4" value="10"><button>Add</button></form></td>
+      <td><form method="post" th:action="@{/stock/level}"><input type="hidden" name="productId" th:value="${r.ProductId}">
+          <input name="level" size="4" th:value="${r.ReorderLevel}"><button>Save</button></form></td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>

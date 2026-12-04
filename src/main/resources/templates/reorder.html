@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Reorder')"></head>
+<body>
+<nav th:replace="layout :: nav"></nav>
+<main>
+  <h2>Reorder report</h2>
+  <table>
+    <tr><th>SKU</th><th>Product</th><th>Quantity to order</th></tr>
+    <tr th:each="r : ${rows}"><td th:text="${r.Sku}"></td><td th:text="${r.ProductName}"></td><td th:text="${r.Shortfall}"></td></tr>
+  </table>
+</main>
+</body>
+</html>
